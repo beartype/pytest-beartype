@@ -34,6 +34,8 @@ from ._fixture.fixsync import (
     fixture_sync_gen_needs_fixtures_bad_call,
     fixture_sync_gen_needs_fixtures_bad_decor,
     fixture_sync_nongen,
+    fixture_sync_nongen_bad_beartyped,
+    fixture_sync_nongen_beartyped,
     fixture_sync_nongen_bad_call,
     fixture_sync_nongen_bad_decor,
     fixture_sync_nongen_bad_needs_fixtures,

@@ -129,6 +129,7 @@ def _beartype_fixture_setup(
         isasyncgenfunction,
         iscoroutinefunction,
         isgeneratorfunction,
+        unwrap,
     )
     from pytest_beartype._bear.bearfixture import (
         beartype_fixture_async_generator,
@@ -154,7 +155,10 @@ def _beartype_fixture_setup(
     # latter: third-party plugins are external dependencies whose annotations
     # are not under the user's control and may be unsuitable for runtime
     # introspection (e.g., names imported only under "typing.TYPE_CHECKING").
-    fixture_func_filename = getfile(fixture_func)
+    # Unwrap any wrapper decorators (such as an explicit "@beartype" decorator,
+    # whose generated code object has a synthetic filename like
+    # "<@beartype(...) at 0x...>") before resolving the defining file path.
+    fixture_func_filename = getfile(unwrap(fixture_func))
 
     # "Path" object encapsulating this filename.
     fixture_func_file = Path(fixture_func_filename).resolve(strict=True)
