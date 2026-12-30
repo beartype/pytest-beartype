@@ -10,6 +10,7 @@ tested by tests defined elsewhere) submodule.
 
 # ....................{ IMPORTS                            }....................
 from collections.abc import Iterable
+from beartype import beartype
 from pytest import fixture as fixture_sync
 
 # ....................{ FIXTURES ~ sync : non-gen : root   }....................
@@ -244,3 +245,25 @@ def fixture_sync_gen_needs_fixtures_bad_decor(
     # ensuring that this fixture's failure derives only from requiring an
     # incorrectly hinted fixture.
     yield 'Deserted, void, nor any haunt of mine.'
+
+
+@fixture_sync
+@beartype
+def fixture_sync_nongen_beartyped() -> int:
+    '''
+    Synchronous non-generator fixture explicitly decorated by ``@beartype``
+    returning a valid value matching its return hint.
+    '''
+
+    return 1
+
+
+@fixture_sync
+@beartype
+def fixture_sync_nongen_bad_beartyped() -> int:
+    '''
+    Synchronous non-generator fixture explicitly decorated by ``@beartype``
+    violating its return hint.
+    '''
+
+    return 'not an int'  # type: ignore[return-value]

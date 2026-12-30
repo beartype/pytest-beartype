@@ -360,3 +360,26 @@ async def test_option_beartype_fixtures_async_gen_bad_decor(
     # Reduce to a noop, ensuring that this test's failure derives solely from
     # requiring an incorrectly hinted fixture.
     pass
+
+
+def test_option_beartype_fixtures_sync_nongen_beartyped(
+    fixture_sync_nongen_beartyped: int,
+) -> None:
+    '''
+    Synchronous unit test requiring an explicitly ``@beartype``-decorated
+    fixture expected to pass.
+    '''
+
+    assert fixture_sync_nongen_beartyped == 1
+
+
+@pytest.mark.xfail(strict=True)
+def test_option_beartype_fixtures_sync_nongen_bad_beartyped(
+    fixture_sync_nongen_bad_beartyped,
+) -> None:
+    '''
+    Synchronous unit test requiring an explicitly ``@beartype``-decorated
+    fixture violating its return hint expected to fail.
+    '''
+
+    assert isinstance(fixture_sync_nongen_bad_beartyped, str)
